@@ -1,0 +1,35 @@
+{
+  "name": "my-electron-pgadmin",
+  "version": "0.1.0",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --linux"
+  },
+  "devDependencies": {
+    "electron": "^26.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "build": {
+    "productName": "pgAdmin Desktop Runtime - MyApp",
+    "linux": {
+      "target": [
+        "deb"
+      ],
+      "category": "Development"
+    },
+    "extraResources": [
+      {
+        "from": "../python/dist/pgadmin",
+        "to": "pgadmin",
+        "filter": ["**/*"]
+      }
+    ],
+    "files": [
+      "src/**/*",
+      "node_modules/**/*",
+      "scripts/after-pack.js"
+    ],
+    "afterPack": "scripts/after-pack.js"
+  }
+}
